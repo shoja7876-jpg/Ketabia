@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ketabia | کتابیا؛ جست‌وجوی موضوعی کتاب میان کتاب‌راه، طاقچه و فیدیبو با مشخصات کامل و رابطی ساده و فارسی.">
+  <meta name="author" content="Ketabia | کتابیا">
+  <meta name="copyright" content="حقوق این سایت برای شجاع محفوظ است.">
+  <meta name="theme-color" content="#f4eee1">
+  <title>Ketabia | کتابیا — جست‌وجوی موضوعی کتاب</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/Vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Vazirmatn-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/dist/styles.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">رفتن به نتایج جست‌وجو</a>
+
+  <!-- تزئینات هندسی بسیار کم‌رنگ در گوشه‌های صفحه -->
+  <div class="page-decor" aria-hidden="true">
+    <svg class="decor decor--tl" viewBox="0 0 520 520" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="0" cy="0" r="118"/>
+        <circle cx="0" cy="0" r="176"/>
+        <circle cx="0" cy="0" r="242"/>
+        <circle cx="0" cy="0" r="318"/>
+        <circle cx="0" cy="0" r="402"/>
+        <circle cx="0" cy="0" r="492"/>
+        <rect x="-174" y="-174" width="348" height="348"/>
+        <rect x="-174" y="-174" width="348" height="348" transform="rotate(45)"/>
+        <path d="M0 118V492M118 0H492M83 83L404 404M83 404L404 83"/>
+        <path d="M0 176 176 0M0 244 244 0M0 318 318 0M0 402 402 0" opacity=".6"/>
+        <path d="M0 492A492 492 0 0 0 492 0" opacity=".8"/>
+      </g>
+      <g class="decor__accent" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="0" cy="0" r="62"/>
+        <path d="M0 44 11 11 44 0 11-11 0-44-11-11-44 0-11 11Z" transform="rotate(22.5)"/>
+        <circle cx="0" cy="0" r="20" opacity=".7"/>
+      </g>
+    </svg>
+
+    <svg class="decor decor--br" viewBox="0 0 520 520" focusable="false">
+      <g transform="translate(520 520)" fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="0" cy="0" r="86"/>
+        <circle cx="0" cy="0" r="146"/>
+        <circle cx="0" cy="0" r="212"/>
+        <circle cx="0" cy="0" r="286"/>
+        <circle cx="0" cy="0" r="370"/>
+        <circle cx="0" cy="0" r="462"/>
+        <rect x="-160" y="-160" width="320" height="320"/>
+        <rect x="-160" y="-160" width="320" height="320" transform="rotate(45)"/>
+        <path d="M0 86V462M86 0H462M61 61L315 315M61 315L315 61"/>
+        <path d="M0 146 146 0M0 212 212 0M0 286 286 0M0 370 370 0" opacity=".6"/>
+      </g>
+      <g transform="translate(520 520)" class="decor__accent" fill="none" stroke="currentColor" stroke-width="1.3">
+        <circle cx="0" cy="0" r="48"/>
+        <path d="M0 34 8.5 8.5 34 0 8.5-8.5 0-34-8.5-8.5-34 0-8.5 8.5Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="Ketabia | کتابیا — صفحهٔ اصلی">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <rect width="40" height="40" rx="13" fill="#44543a"/>
+            <path d="M10.5 29.5V18.2c0-4.7 4.2-8.2 9.5-8.2s9.5 3.5 9.5 8.2v11.3" fill="none" stroke="#eadfc8" stroke-opacity=".5" stroke-width="1.2"/>
+            <path d="M20 17.2c-2-1.5-4.5-2.2-7.3-2.2v11.8c2.8 0 5.3.7 7.3 2.2 2-1.5 4.5-2.2 7.3-2.2V15c-2.8 0-5.3.7-7.3 2.2Z" fill="#f7f1e3"/>
+            <path d="M20 17.2V29" fill="none" stroke="#44543a" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M20 9.4l1.5 1.9-1.5 1.9-1.5-1.9z" fill="#cfae72"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">کتابیا <span class="brand__latin" lang="en" dir="ltr">Ketabia</span></span>
+          <span class="brand__tagline">جست‌وجوی موضوعی کتاب</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="header-link header-library"
+        id="library-open"
+        aria-haspopup="dialog"
+        aria-controls="modal-root"
+        title="کتابخانهٔ من؛ کتاب‌های ذخیره‌شده، وضعیت مطالعه و امتیازهای شما"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-3.6L6 20V5.5a1 1 0 0 1 1-1Z"/>
+        </svg>
+        <span class="header-library__text">کتابخانهٔ من</span>
+        <span class="header-library__count" id="library-count" hidden></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero container" aria-labelledby="page-title">
+      <p class="hero__kicker">
+        <svg class="kicker-star" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M8 1l1.9 4.4L14.5 7l-4.6 1.6L8 13 6.1 8.6 1.5 7l4.6-1.6z" fill="currentColor"/>
+        </svg>
+        کمی کنجکاوی، کلی کتاب
+      </p>
+      <h1 id="page-title">دنبال چه <span class="accent">موضوعی</span> هستید؟</h1>
+      <p class="hero__lead">
+        موضوع مورد علاقه‌تان را بنویسید یا از ربات کتاب‌یاب کمک بگیرید؛ میان کتاب‌های ایرانی
+        می‌گردیم و کتاب‌های مرتبط را با مشخصات کامل از کتاب‌راه، طاقچه و فیدیبو برایتان پیدا می‌کنیم.
+      </p>
+
+      <div class="search-panel">
+        <form id="search-form" class="search-form" role="search" novalidate>
+          <label class="sr-only" for="search-input">موضوع کتاب</label>
+          <div class="search-field" id="search-field">
+            <svg class="search-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.6-3.6"/>
+            </svg>
+            <input
+              id="search-input"
+              name="q"
+              type="search"
+              class="search-input"
+              placeholder="مثلاً: فلسفه، عرفان، شاهنامه…"
+              maxlength="80"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              inputmode="search"
+              aria-describedby="search-hint"
+            >
+            <button type="button" id="clear-button" class="clear-button" aria-label="پاک کردن متن جست‌وجو" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 6l12 12M18 6 6 18"/>
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" id="search-button" class="btn-primary">
+            <span class="btn-primary__label" id="search-button-label">جست‌وجو</span>
+            <svg class="btn-primary__icon" id="search-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19 12H5m7-7-7 7 7 7"/>
+            </svg>
+            <span class="btn-primary__spinner" id="search-button-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+
+        <p class="search-hint" id="search-hint" role="alert" hidden></p>
+
+        <div class="suggestions">
+          <span class="suggestions__label" id="suggestions-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+              <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>
+            </svg>
+            موضوع‌های پیشنهادی
+          </span>
+
+          <div class="chips" role="group" aria-labelledby="suggestions-label">
+            <div class="chip-group" role="group" aria-labelledby="topic-group-philosophy">
+              <span class="chip-group__label" id="topic-group-philosophy">فلسفه و عرفان</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="فلسفه اسلامی" aria-pressed="false">فلسفه اسلامی</button>
+                <button type="button" class="chip" data-topic="فلسفه غرب" aria-pressed="false">فلسفه غرب</button>
+                <button type="button" class="chip" data-topic="عرفان و تصوف" aria-pressed="false">عرفان و تصوف</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-literature">
+              <span class="chip-group__label" id="topic-group-literature">ادبیات</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="شعر فارسی" aria-pressed="false">شعر فارسی</button>
+                <button type="button" class="chip" data-topic="داستان ایرانی" aria-pressed="false">داستان ایرانی</button>
+                <button type="button" class="chip" data-topic="ادبیات جهان" aria-pressed="false">ادبیات جهان</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-history">
+              <span class="chip-group__label" id="topic-group-history">تاریخ</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="تاریخ ایران باستان" aria-pressed="false">تاریخ ایران باستان</button>
+                <button type="button" class="chip" data-topic="تاریخ معاصر ایران" aria-pressed="false">تاریخ معاصر ایران</button>
+                <button type="button" class="chip" data-topic="تاریخ اسلام" aria-pressed="false">تاریخ اسلام</button>
+                <button type="button" class="chip" data-topic="تاریخ جهان" aria-pressed="false">تاریخ جهان</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-psychology">
+              <span class="chip-group__label" id="topic-group-psychology">روان‌شناسی و رشد</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="روان‌شناسی اجتماعی" aria-pressed="false">روان‌شناسی اجتماعی</button>
+                <button type="button" class="chip" data-topic="روان‌شناسی کودک" aria-pressed="false">روان‌شناسی کودک</button>
+                <button type="button" class="chip" data-topic="توسعه فردی" aria-pressed="false">توسعه فردی</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-children">
+              <span class="chip-group__label" id="topic-group-children">کودک و نوجوان</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="داستان کودک" aria-pressed="false">داستان کودک</button>
+                <button type="button" class="chip" data-topic="شعر کودک" aria-pressed="false">شعر کودک</button>
+                <button type="button" class="chip" data-topic="علمی تخیلی" aria-pressed="false">علمی تخیلی</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-science">
+              <span class="chip-group__label" id="topic-group-science">علم و فناوری</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="نجوم و کیهان" aria-pressed="false">نجوم و کیهان</button>
+                <button type="button" class="chip" data-topic="هوش مصنوعی" aria-pressed="false">هوش مصنوعی</button>
+                <button type="button" class="chip" data-topic="ریاضیات" aria-pressed="false">ریاضیات</button>
+                <button type="button" class="chip" data-topic="محیط زیست" aria-pressed="false">محیط زیست</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-art">
+              <span class="chip-group__label" id="topic-group-art">هنر و فرهنگ</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="سینما" aria-pressed="false">سینما</button>
+                <button type="button" class="chip" data-topic="موسیقی" aria-pressed="false">موسیقی</button>
+                <button type="button" class="chip" data-topic="هنر" aria-pressed="false">هنر</button>
+                <button type="button" class="chip" data-topic="معماری" aria-pressed="false">معماری</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-society">
+              <span class="chip-group__label" id="topic-group-society">جامعه و اقتصاد</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="جامعه‌شناسی" aria-pressed="false">جامعه‌شناسی</button>
+                <button type="button" class="chip" data-topic="اقتصاد" aria-pressed="false">اقتصاد</button>
+                <button type="button" class="chip" data-topic="کسب‌وکار" aria-pressed="false">کسب‌وکار</button>
+                <button type="button" class="chip" data-topic="موفقیت" aria-pressed="false">موفقیت</button>
+              </div>
+            </div>
+
+            <div class="chip-group" role="group" aria-labelledby="topic-group-life">
+              <span class="chip-group__label" id="topic-group-life">زندگی و سلامت</span>
+              <div class="chip-group__items">
+                <button type="button" class="chip" data-topic="آشپزی" aria-pressed="false">آشپزی</button>
+                <button type="button" class="chip" data-topic="تغذیه" aria-pressed="false">تغذیه</button>
+                <button type="button" class="chip" data-topic="سلامت" aria-pressed="false">سلامت</button>
+                <button type="button" class="chip" data-topic="سفرنامه" aria-pressed="false">سفرنامه</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results container" id="results" aria-labelledby="results-title" tabindex="-1">
+      <div class="tools-row" role="group" aria-label="ابزارهای کشف کتاب">
+        <button type="button" class="tool-btn tool-btn--primary" id="finder-open" aria-haspopup="dialog" aria-controls="modal-root">
+          <span class="tool-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="4.5" y="7.5" width="15" height="11.5" rx="4"/>
+              <path d="M12 3.5v4M8.8 12.2h.01M15.2 12.2h.01M9.6 15.4c1.5.9 3.3.9 4.8 0"/>
+              <path d="M2.5 11.2v4M21.5 11.2v4"/>
+            </svg>
+          </span>
+          <span class="tool-btn__body">
+            <span class="tool-btn__title">ربات کتاب‌یاب</span>
+            <span class="tool-btn__sub">با چند پرسش کوتاه، کتاب دلخواه‌تان را پیدا کنید</span>
+          </span>
+        </button>
+
+        <button type="button" class="tool-btn" id="random-open" title="یک کتاب تصادفی از میان کتاب‌های ایرانی نشانم بده">
+          <span class="tool-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="4" y="4" width="16" height="16" rx="4.5"/>
+              <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="15" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="9" cy="15" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="tool-btn__body">
+            <span class="tool-btn__title">کتاب تصادفی</span>
+            <span class="tool-btn__sub">یک کشف غیرمنتظره</span>
+          </span>
+        </button>
+
+        <button type="button" class="tool-btn" id="compare-open" aria-haspopup="dialog" aria-controls="modal-root" title="مقایسهٔ کتاب‌های انتخاب‌شده">
+          <span class="tool-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="3.5" y="5" width="7" height="14" rx="2"/>
+              <rect x="13.5" y="5" width="7" height="14" rx="2"/>
+              <path d="M7 9.5h.01M7 13h.01M17 9.5h.01M17 13h.01"/>
+            </svg>
+          </span>
+          <span class="tool-btn__body">
+            <span class="tool-btn__title">مقایسهٔ کتاب‌ها <span class="tool-btn__badge" id="compare-count" hidden></span></span>
+            <span class="tool-btn__sub">ویژگی‌ها را کنار هم ببینید</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="results__head">
+        <div class="results__heading">
+          <h2 id="results-title">کتاب‌های پیشنهادی</h2>
+          <p id="results-subtitle">برای شروع، نگاهی به کتاب‌های موضوع «فلسفه» بیندازید.</p>
+        </div>
+        <span class="count-pill" id="results-count" hidden></span>
+      </div>
+
+      <div class="filters-bar" id="filters">
+        <button
+          type="button"
+          class="filters-toggle"
+          id="filters-toggle"
+          aria-expanded="false"
+          aria-controls="filters-form"
+        >
+          <svg class="filters-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/>
+            <circle cx="16" cy="7" r="2"/>
+            <circle cx="8" cy="17" r="2"/>
+          </svg>
+          <span>فیلترهای کتاب</span>
+          <span class="filters-badge" id="filters-badge" hidden></span>
+          <svg class="filters-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <form class="filters-panel" id="filters-form" aria-label="فیلترهای جست‌وجو" hidden novalidate>
+          <div class="filters-grid">
+            <label class="filter-field" for="filter-author">
+              <span class="filter-field__label">نام نویسنده</span>
+              <input
+                id="filter-author"
+                name="author"
+                type="text"
+                class="filter-input"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="مثلاً: احمد شاملو"
+              >
+            </label>
+
+            <label class="filter-field" for="filter-publisher">
+              <span class="filter-field__label">نام ناشر</span>
+              <input
+                id="filter-publisher"
+                name="publisher"
+                type="text"
+                class="filter-input"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="مثلاً: نشر چشمه"
+              >
+            </label>
+
+            <label class="filter-field" for="filter-category">
+              <span class="filter-field__label">دسته‌بندی</span>
+              <input
+                id="filter-category"
+                name="category"
+                type="text"
+                class="filter-input"
+                list="category-suggestions"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="مثلاً: فلسفه اسلامی، سفرنامه…"
+              >
+            </label>
+
+            <label class="filter-field" for="filter-format">
+              <span class="filter-field__label">نوع کتاب</span>
+              <select id="filter-format" name="format" class="filter-input filter-select">
+                <option value="all">همه</option>
+                <option value="print">چاپی / الکترونیکی</option>
+                <option value="audio">صوتی</option>
+              </select>
+            </label>
+
+            <label class="filter-field" for="filter-min-rating">
+              <span class="filter-field__label">حداقل امتیاز</span>
+              <select id="filter-min-rating" name="minRating" class="filter-input filter-select">
+                <option value="">همه</option>
+                <option value="3">۳ به بالا</option>
+                <option value="4">۴ به بالا</option>
+                <option value="4.5">۴٫۵ به بالا</option>
+              </select>
+            </label>
+
+            <div class="filter-field filter-field--range" role="group" aria-labelledby="filter-year-label">
+              <span class="filter-field__label" id="filter-year-label">تاریخ انتشار (خورشیدی)</span>
+              <div class="filter-range">
+                <label class="filter-range__item" for="filter-min-year">
+                  <span>از سال</span>
+                  <input
+                    id="filter-min-year"
+                    name="minYear"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="off"
+                    placeholder="۱۳۷۰"
+                  >
+                </label>
+                <label class="filter-range__item" for="filter-max-year">
+                  <span>تا سال</span>
+                  <input
+                    id="filter-max-year"
+                    name="maxYear"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="4"
+                    autocomplete="off"
+                    placeholder="۱۴۰۳"
+                  >
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-field filter-field--range" role="group" aria-labelledby="filter-price-label">
+              <span class="filter-field__label" id="filter-price-label">قیمت (تومان)</span>
+              <div class="filter-range">
+                <label class="filter-range__item" for="filter-min-price">
+                  <span>از</span>
+                  <input
+                    id="filter-min-price"
+                    name="minPrice"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="15"
+                    autocomplete="off"
+                    placeholder="۰"
+                  >
+                </label>
+                <label class="filter-range__item" for="filter-max-price">
+                  <span>تا</span>
+                  <input
+                    id="filter-max-price"
+                    name="maxPrice"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="15"
+                    autocomplete="off"
+                    placeholder="بی‌نهایت"
+                  >
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-field filter-field--range" role="group" aria-labelledby="filter-pages-label">
+              <span class="filter-field__label" id="filter-pages-label">تعداد صفحه</span>
+              <div class="filter-range">
+                <label class="filter-range__item" for="filter-min-pages">
+                  <span>از</span>
+                  <input
+                    id="filter-min-pages"
+                    name="minPages"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="off"
+                    placeholder="۰"
+                  >
+                </label>
+                <label class="filter-range__item" for="filter-max-pages">
+                  <span>تا</span>
+                  <input
+                    id="filter-max-pages"
+                    name="maxPages"
+                    type="text"
+                    class="filter-input"
+                    inputmode="numeric"
+                    maxlength="6"
+                    autocomplete="off"
+                    placeholder="بی‌نهایت"
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p class="filters-hint" id="filters-hint" role="alert" hidden></p>
+
+          <div class="filters-actions">
+            <button type="submit" class="btn-secondary filters-apply">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/>
+                <circle cx="16" cy="7" r="2"/>
+                <circle cx="8" cy="17" r="2"/>
+              </svg>
+              <span>اعمال فیلترها</span>
+            </button>
+            <button type="button" class="filters-reset" id="filters-reset">پاک کردن فیلترها</button>
+          </div>
+        </form>
+
+        <datalist id="category-suggestions" aria-label="پیشنهادهای دسته‌بندی">
+          <option value="فلسفه اسلامی"></option>
+          <option value="فلسفه غرب"></option>
+          <option value="عرفان و تصوف"></option>
+          <option value="شعر فارسی"></option>
+          <option value="داستان ایرانی"></option>
+          <option value="ادبیات جهان"></option>
+          <option value="تاریخ ایران باستان"></option>
+          <option value="تاریخ معاصر ایران"></option>
+          <option value="تاریخ اسلام"></option>
+          <option value="تاریخ جهان"></option>
+          <option value="روان‌شناسی"></option>
+          <option value="توسعه فردی"></option>
+          <option value="کودک و نوجوان"></option>
+          <option value="داستان کودک"></option>
+          <option value="علمی تخیلی"></option>
+          <option value="نجوم و کیهان"></option>
+          <option value="هوش مصنوعی"></option>
+          <option value="ریاضیات"></option>
+          <option value="محیط زیست"></option>
+          <option value="سینما"></option>
+          <option value="موسیقی"></option>
+          <option value="هنر"></option>
+          <option value="معماری"></option>
+          <option value="جامعه‌شناسی"></option>
+          <option value="اقتصاد"></option>
+          <option value="کسب‌وکار"></option>
+          <option value="موفقیت"></option>
+          <option value="آشپزی"></option>
+          <option value="تغذیه"></option>
+          <option value="سلامت"></option>
+          <option value="سفرنامه"></option>
+          <option value="زندگینامه"></option>
+          <option value="خاطرات"></option>
+          <option value="نمایشنامه"></option>
+          <option value="پزشکی"></option>
+          <option value="سیاست"></option>
+          <option value="حقوق"></option>
+          <option value="مذهب"></option>
+          <option value="اسطوره"></option>
+          <option value="ورزش"></option>
+        </datalist>
+      </div>
+
+      <div id="results-body" class="results__body" aria-busy="false">
+        <noscript>
+          <div class="state-panel">
+            <h3 class="state-panel__title">برای دیدن نتایج، جاوااسکریپت را فعال کنید</h3>
+            <p class="state-panel__text">این صفحه برای جست‌وجو میان کتاب‌های ایرانی به جاوااسکریپت نیاز دارد.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <div id="compare-tray-root"></div>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <p class="footer__brand">
+          <span class="footer__diamond" aria-hidden="true"></span>
+          <span class="footer__brand-en" lang="en" dir="ltr">Ketabia</span>
+          <span aria-hidden="true">|</span>
+          کتابیا؛ جست‌وجوی موضوعی کتاب
+        </p>
+        <p class="footer__credit">
+          داده‌ها از
+          <a href="https://ketabrah.com" target="_blank" rel="noopener noreferrer">کتاب‌راه</a>
+          <span class="footer__credit-sep" aria-hidden="true">·</span>
+          <a href="https://taaghche.com" target="_blank" rel="noopener noreferrer">طاقچه</a>
+          <span class="footer__credit-sep" aria-hidden="true">·</span>
+          <a href="https://fidibo.com" target="_blank" rel="noopener noreferrer">فیدیبو</a>
+          <span class="footer__note">و در صورت نیاز، کتابخانهٔ باز (Open Library)</span>
+        </p>
+      </div>
+      <p class="footer__rights">حقوق این سایت برای شجاع محفوظ است.</p>
+    </div>
+  </footer>
+
+  <p id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-hidden="true"></div>
+
+  <script src="/dist/app.min.js" defer></script>
+</body>
+</html>
